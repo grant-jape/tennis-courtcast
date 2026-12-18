@@ -333,6 +333,14 @@ body { height: 100dvh; }
 .num.iffy { background: var(--iffy); color: #4a3500; }
 .num.skip { background: var(--skip); }
 .num.closed { background: var(--muted); }
+/* Short text and links to the area pages and guides, at the end of the panel. */
+.explore { background: var(--surface); border-radius: 20px; padding: 14px 16px; font-size: 0.875rem; line-height: 1.5; color: var(--ink-2); }
+.explore .sect-title { margin: 0 0 6px; }
+.explore p { margin: 0 0 8px; }
+.explore p:last-child { margin: 0; }
+.explore ul { margin: 0 0 8px; padding: 0; list-style: none; }
+.explore li { margin: 0 0 6px; }
+.explore a { color: var(--accent); }
 .foot { padding: 2px 6px; }
 .foot a { color: var(--muted); }
 .card-score {
@@ -697,7 +705,8 @@ dialog.acct::backdrop { background: rgb(15 20 25 / .45); }
   .tiles { order: 4; margin: 10px 10px 0; }
   #favWrap { order: 5; margin: 16px 10px 0; }
   .listwrap { order: 6; margin: 16px 10px 0; }
-  .foot { order: 7; margin: 12px 14px 28px; }
+  .explore { order: 7; margin: 16px 10px 0; }
+  .foot { order: 8; margin: 12px 14px 28px; }
   .hero-temp { font-size: 66px; }
   .card { left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; max-height: 60% !important; }   /* the court stays visible above */
   .mapbar { left: 8px; top: 8px; gap: 6px; }

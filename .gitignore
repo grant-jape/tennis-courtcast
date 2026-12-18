@@ -3,3 +3,8 @@ __pycache__/
 .claude/
 # Built every run and published straight to GitHub Pages, so it isn't committed.
 site/data/
+# Written by courtcast/pages.py on every deploy.
+site/courts/
+site/guides/
+site/sitemap.xml
+site/robots.txt

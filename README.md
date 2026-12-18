@@ -69,6 +69,10 @@ GitHub Actions (every 2 hours)
 
 The daily snapshot stores each court's next-24-hour forecast as issued. That log is the raw material for checking the forecast against what actually happened (see the roadmap).
 
+## Area pages and guides
+
+`python -m courtcast.pages` writes `site/courts/` (18 areas), `site/guides/`, `sitemap.xml` and `robots.txt` on every deploy. They aren't committed. Area introductions are in `courtcast/areas.py` and guides in `courtcast/guides.py`. The "usually calm" numbers come from `data/climate.json`: a year of archived forecasts scored with the map's own rules. Refresh it about once a year with `python scripts/build_climate.py` after updating its dates.
+
 ## Run it locally
 
 No dependencies beyond the Python standard library.
@@ -76,6 +80,7 @@ No dependencies beyond the Python standard library.
 ```bash
 python -m unittest discover -s tests -t .
 python -m courtcast.build
+python -m courtcast.pages
 python -m http.server 8765 --directory site   # then open http://localhost:8765
 ```
 
