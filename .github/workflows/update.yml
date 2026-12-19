@@ -7,7 +7,7 @@ on:
     - cron: "47 */6 * * *"
   workflow_dispatch:          # "Run workflow" button in the Actions tab
   push:
-    paths: ["courts.csv", "courtcast/**", "site/**", ".github/workflows/update.yml"]
+    paths: ["courts.csv", "courtcast/**", "data/climate.json", "site/**", ".github/workflows/update.yml"]
 
 permissions:
   contents: write   # commit the daily snapshot
@@ -78,6 +78,9 @@ jobs:
           fi
           mkdir -p site/data
           curl -sfL --retry 3 "https://tenniscourtcast.com/data/forecast.json" -o site/data/forecast.json
+
+      - name: Write the area pages, guides and sitemap
+        run: python -m courtcast.pages
 
       - name: Commit the daily snapshot (first run of each Pacific day)
         if: steps.forecast.outcome == 'success'

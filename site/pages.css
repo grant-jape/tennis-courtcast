@@ -1,0 +1,28 @@
+/* Area pages and guides (written by courtcast/pages.py). Same look as about.html. */
+:root { --page: #f6f4ef; --surface: #ffffff; --ink: #1f2328; --ink-2: #555a61; --line: #e7e3da; --accent: #2a78d6; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #141b23; --surface: #1f2833; --ink: #eef1f4; --ink-2: #b9c3cf; --line: #2c3846; --accent: #3987e5; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 500 16px/1.6 Nunito, system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+.card { background: var(--surface); border-radius: 18px; padding: 20px 22px; box-shadow: 0 2px 10px rgb(40 35 25 / .12); }
+h1 { font-size: 26px; line-height: 1.25; font-weight: 800; margin: 0 0 8px; }
+h2 { font-size: 18px; font-weight: 800; margin: 24px 0 6px; }
+p, li { color: var(--ink-2); }
+.lead { font-size: 17px; color: var(--ink); }
+a { color: var(--accent); }
+.muted { color: var(--ink-2); font-size: 14px; }
+.crumbs { margin-bottom: 14px; font-weight: 700; }
+.crumbs a { text-decoration: none; }
+footer { margin-top: 18px; text-align: center; }
+.tw { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 4px; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 800; }
+td { color: var(--ink-2); }
+.band { display: inline-block; min-width: 3.2em; text-align: center; border-radius: 8px; padding: 0 8px; color: #fff; font-weight: 800; }
+.play { background: #0a7f0a; } .iffy { background: #fab219; color: #3a2a00; } .skip { background: #c73030; }
+/* Forecast table: keep "12 mph" on one line, with tighter cells on phones. */
+.hours td { white-space: nowrap; }
+@media (max-width: 480px) { .card { padding: 18px 16px; } th, td { padding: 7px 5px; } }

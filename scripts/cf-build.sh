@@ -18,6 +18,8 @@ else
   echo "Fresh build unavailable; copying the live forecast."
   curl -sfL --retry 3 https://tenniscourtcast.com/data/forecast.json -o site/data/forecast.json || exit 1
 fi
+# Area pages, guides, sitemap and robots.txt (plain Python, from the forecast above).
+if [ -n "$PY" ]; then "$PY" -m courtcast.pages || exit 1; else echo "Python is missing: can't write the area pages"; exit 1; fi
 printf '/*\n  X-Robots-Tag: noindex\n' > site/_headers
 cp scripts/staging-location.js site/staging-location.js
 # Load it first in <head>, before the map library and app.js read the location.
